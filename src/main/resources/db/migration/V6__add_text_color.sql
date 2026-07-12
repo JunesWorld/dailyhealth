@@ -1,0 +1,1 @@
+ALTER TABLE calendar_setting ADD COLUMN text_color VARCHAR(20) NOT NULL DEFAULT '#000000';
