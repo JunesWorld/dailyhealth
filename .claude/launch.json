@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dailyhealth-client",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/june/intellij-workspace/dailyhealth-client", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}

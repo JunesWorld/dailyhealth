@@ -61,4 +61,11 @@ public class RoutineController {
         routineService.deleteRoutine(routineId);
         return ResponseEntity.noContent().build();
     }
+
+    @PatchMapping("/{routineId}/name")
+    public ResponseEntity<RoutineResponse.Summary> updateName(
+            @PathVariable Long routineId,
+            @Valid @RequestBody RoutineRequest.UpdateName request) {
+        return ResponseEntity.ok(routineService.updateName(routineId, request));
+    }
 }

@@ -20,6 +20,10 @@ public class RoutineRequest {
             @NotBlank String name
     ) {}
 
+    public record UpdateName(
+            @NotBlank String name
+    ) {}
+
     public record EntryItem(
             @NotBlank String exerciseName,
             @NotNull ExerciseCategory category,
