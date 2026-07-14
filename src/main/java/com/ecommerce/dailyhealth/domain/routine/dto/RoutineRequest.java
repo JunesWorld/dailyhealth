@@ -20,8 +20,9 @@ public class RoutineRequest {
             @NotBlank String name
     ) {}
 
-    public record UpdateName(
-            @NotBlank String name
+    public record Update(
+            @NotBlank String name,
+            @NotNull List<EntryItem> entries
     ) {}
 
     public record EntryItem(

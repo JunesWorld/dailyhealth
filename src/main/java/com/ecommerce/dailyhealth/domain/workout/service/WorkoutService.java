@@ -170,6 +170,8 @@ public class WorkoutService {
     }
 
     private void updatePersonalRecord(Long userId, String exerciseName, WorkoutSet newSet) {
+        if (!newSet.isCompleted()) return;
+
         List<WorkoutSet> previousPRs = workoutSetRepository
                 .findPersonalRecordsByUserIdAndExerciseName(userId, exerciseName);
 
@@ -187,6 +189,7 @@ public class WorkoutService {
         List<WorkoutEntry> entries = workoutEntryRepository.findByWorkoutLogIdOrderBySortOrderAsc(log.getId());
         long total = entries.stream()
                 .flatMap(e -> workoutSetRepository.findByWorkoutEntryIdOrderBySetNumberAsc(e.getId()).stream())
+                .filter(WorkoutSet::isCompleted)
                 .mapToLong(WorkoutSet::volume)
                 .sum();
         log.updateTotalVolume(total);

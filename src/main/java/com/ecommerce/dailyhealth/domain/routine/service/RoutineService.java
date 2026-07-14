@@ -184,11 +184,20 @@ public class RoutineService {
     }
 
     @Transactional
-    public RoutineResponse.Summary updateName(Long routineId, RoutineRequest.UpdateName request) {
+    public RoutineResponse.Detail updateRoutine(Long routineId, RoutineRequest.Update request) {
         Routine routine = routineRepository.findById(routineId)
                 .orElseThrow(() -> BusinessException.notFound("루틴을 찾을 수 없습니다."));
         routine.rename(request.name());
-        return RoutineResponse.Summary.from(routine);
+
+        List<RoutineEntry> existingEntries = routineEntryRepository.findByRoutineIdOrderBySortOrderAsc(routineId);
+        existingEntries.forEach(entry -> routineSetRepository.deleteByRoutineEntryId(entry.getId()));
+        routineEntryRepository.deleteByRoutineId(routineId);
+
+        List<RoutineResponse.Entry> entries = request.entries().stream()
+                .map(item -> saveRoutineEntry(routine, item))
+                .toList();
+
+        return RoutineResponse.Detail.of(routine, entries);
     }
 
     private RoutineResponse.Entry saveRoutineEntry(Routine routine, RoutineRequest.EntryItem item) {

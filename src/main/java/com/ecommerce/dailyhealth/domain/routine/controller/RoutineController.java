@@ -62,10 +62,10 @@ public class RoutineController {
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/{routineId}/name")
-    public ResponseEntity<RoutineResponse.Summary> updateName(
+    @PutMapping("/{routineId}")
+    public ResponseEntity<RoutineResponse.Detail> updateRoutine(
             @PathVariable Long routineId,
-            @Valid @RequestBody RoutineRequest.UpdateName request) {
-        return ResponseEntity.ok(routineService.updateName(routineId, request));
+            @Valid @RequestBody RoutineRequest.Update request) {
+        return ResponseEntity.ok(routineService.updateRoutine(routineId, request));
     }
 }

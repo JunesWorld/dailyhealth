@@ -21,6 +21,7 @@ public interface WorkoutSetRepository extends JpaRepository<WorkoutSet, Long> {
             WHERE wl.userId = :userId
               AND we.exerciseName = :exerciseName
               AND wl.status = :status
+              AND ws.isCompleted = true
             ORDER BY wl.logDate ASC
             """)
     List<WorkoutSet> findByUserIdAndExerciseName(@Param("userId") Long userId,
