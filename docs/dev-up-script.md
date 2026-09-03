@@ -16,6 +16,7 @@ NO_TUNNEL=1 /Users/june/intellij-workspace/dailyhealth/scripts/dev-up.sh
 ```
 
 ## 동작 순서
+0. **잠자기 방지** — `caffeinate -dis -w $$`를 백그라운드로 띄워서, 이 스크립트가 살아있는 동안 Mac이 디스플레이/시스템 잠자기에 안 들어가게 함. 시스템 설정을 건드리는 게 아니라 프로세스 단위 assertion이라 스크립트가 끝나면(Ctrl+C 등) 자동으로 해제됨 — 별도 정리 코드 불필요.
 1. **백엔드** (`./gradlew bootRun`)을 백그라운드로 실행하고, `http://localhost:8080`이 응답할 때까지 최대 90초 대기
    - 90초 안에 안 뜨거나 기동 중 죽으면 로그(`/tmp/dailyhealth-backend.log`) 마지막 40줄을 보여주고 중단
 2. 백엔드가 준비되면 **터널** (`scripts/dev-tunnel.sh`)을 백그라운드로 실행 (`NO_TUNNEL=1`이면 건너뜀)
@@ -24,6 +25,7 @@ NO_TUNNEL=1 /Users/june/intellij-workspace/dailyhealth/scripts/dev-up.sh
 
 ## 종료
 프론트가 포그라운드에 떠 있는 상태에서 **Ctrl+C**를 누르면:
+- `caffeinate` (잠자기 방지 해제, 원래 전원 설정으로 자동 복귀)
 - 터널 프로세스(`dev-tunnel.sh` + 그 안의 `cloudflared`)
 - 백엔드 프로세스
 
